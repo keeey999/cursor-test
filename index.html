@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>簡易TODO</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">Cloud Agent デモ</p>
+        <h1>簡易TODO</h1>
+        <p class="lede">追加・完了・削除ができる最小のタスク管理です。</p>
+      </header>
+
+      <form id="todo-form" class="composer" autocomplete="off">
+        <label class="sr-only" for="todo-input">新しいタスク</label>
+        <input
+          id="todo-input"
+          name="title"
+          type="text"
+          placeholder="やることを入力"
+          maxlength="80"
+        />
+        <button id="add-button" type="submit">追加</button>
+      </form>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <div class="toolbar">
+          <h2 id="list-heading">タスク</h2>
+          <p id="remaining-count" class="count">0 件の未完了</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="表示フィルタ">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+            すべて
+          </button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">
+            未完了
+          </button>
+          <button type="button" class="filter" data-filter="completed" aria-pressed="false">
+            完了
+          </button>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <p id="empty-state" class="empty">まだタスクはありません。上の入力欄から追加してください。</p>
+
+        <div class="footer-actions">
+          <button id="clear-completed" type="button" hidden>完了済みを削除</button>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
